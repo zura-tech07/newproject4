@@ -1,0 +1,78 @@
+.success-page { background: #0d1f3c; min-height: 100vh; padding: 40px 24px; }
+.page-container { max-width: 760px; margin: 0 auto; }
+
+.steps { display: flex; align-items: center; justify-content: center; gap: 0; margin-bottom: 32px; }
+.step { padding: 8px 20px; border-radius: 20px; font-size: 13px; color: rgba(255,255,255,0.35); }
+.step.active { color: #4ade80; background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.3); }
+.step.done { color: #4ade80; }
+.step-divider { width: 30px; height: 1px; background: rgba(255,255,255,0.15); }
+
+.success-banner { text-align: center; margin-bottom: 32px; }
+.success-icon {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: linear-gradient(135deg, #4ade80, #22c55e);
+  color: #fff; font-size: 36px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 40px rgba(74,222,128,0.3); }
+  50% { box-shadow: 0 0 60px rgba(74,222,128,0.5); }
+}
+.success-banner h2 { color: #fff; font-size: 24px; margin: 0; }
+
+.ticket-card {
+  background: #132040; border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px; overflow: hidden; margin-bottom: 24px;
+}
+.ticket-card__header {
+  background: linear-gradient(135deg, #0f2347, #1a3a6b);
+  padding: 20px 28px; display: flex; justify-content: space-between; align-items: center;
+}
+.ticket-logo { color: #fff; font-size: 18px; }
+.ticket-status {
+  background: rgba(74,222,128,0.15); border: 1px solid rgba(74,222,128,0.3);
+  color: #4ade80; padding: 4px 14px; border-radius: 20px; font-size: 13px;
+}
+.ticket-id, .ticket-date {
+  padding: 12px 28px; display: flex; gap: 12px; align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.label { color: rgba(255,255,255,0.45); font-size: 13px; }
+.mono { font-family: monospace; font-size: 12px; color: rgba(255,255,255,0.7); }
+
+.ticket-route {
+  padding: 24px 28px; display: flex; align-items: center; gap: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.route-col { display: flex; flex-direction: column; gap: 4px; }
+.route-col--right { margin-left: auto; text-align: right; }
+.route-label { color: rgba(255,255,255,0.4); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+.route-city { color: #fff; font-size: 22px; font-weight: 700; }
+.route-time { color: rgba(255,255,255,0.6); font-size: 14px; }
+.route-arrow { color: #e63946; font-size: 24px; }
+
+.ticket-divider { display: flex; align-items: center; padding: 0 20px; }
+.notch { width: 20px; height: 20px; border-radius: 50%; background: #0d1f3c; flex-shrink: 0; }
+.dashed-line { flex: 1; border-top: 2px dashed rgba(255,255,255,0.1); margin: 0 8px; }
+
+.info-section { padding: 20px 28px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.info-section h4 { color: rgba(255,255,255,0.5); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 14px; }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.info-item { color: rgba(255,255,255,0.7); font-size: 14px; }
+.price { color: #e63946; font-size: 18px; }
+.persons-table { width: 100%; border-collapse: collapse; }
+.persons-table th { color: rgba(255,255,255,0.4); font-size: 11px; text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.persons-table td { color: rgba(255,255,255,0.75); font-size: 13px; padding: 8px; }
+.ticket-footer { padding: 16px 28px; color: rgba(255,255,255,0.25); font-size: 11px; text-align: center; }
+
+.actions { display: flex; gap: 12px; justify-content: center; }
+.action-btn {
+  padding: 12px 28px; border-radius: 10px; font-size: 15px; cursor: pointer;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s;
+}
+.action-btn--outline { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #fff; }
+.action-btn--outline:hover { border-color: rgba(255,255,255,0.4); }
+.action-btn--primary { background: #e63946; border: none; color: #fff; }
+.action-btn--primary:hover { background: #c1121f; }

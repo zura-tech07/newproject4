@@ -1,0 +1,76 @@
+.check-page { background: #0d1f3c; min-height: 100vh; padding: 48px 24px; }
+.page-container { max-width: 720px; margin: 0 auto; }
+.page-title { color: #fff; font-size: 28px; margin: 0 0 32px; font-weight: 600; }
+
+.check-card {
+  background: #132040; border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px; padding: 28px; margin-bottom: 24px;
+}
+.search-row { display: flex; gap: 12px; }
+.id-input {
+  flex: 1; background: #0d1f3c; border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px; color: #fff; padding: 13px 16px; font-size: 14px;
+  font-family: monospace; outline: none; transition: border-color 0.2s;
+}
+.id-input:focus { border-color: #e63946; }
+.id-input::placeholder { color: rgba(255,255,255,0.3); font-size: 13px; font-family: sans-serif; }
+.check-btn {
+  background: #e63946; color: #fff; border: none; border-radius: 10px;
+  padding: 13px 28px; font-size: 15px; cursor: pointer; white-space: nowrap; transition: background 0.2s;
+}
+.check-btn:hover:not(:disabled) { background: #c1121f; }
+.check-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.state-msg { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding: 16px; border-radius: 10px; }
+.state-msg--error { background: rgba(230,57,70,0.1); border: 1px solid rgba(230,57,70,0.2); }
+.state-msg--success { background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.2); }
+.state-msg p { color: rgba(255,255,255,0.8); margin: 0; }
+
+.ticket-result {
+  background: #132040; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; overflow: hidden;
+}
+.ticket-header {
+  background: linear-gradient(135deg, #0f2347, #1a3a6b);
+  padding: 20px 28px; display: flex; justify-content: space-between; align-items: center;
+}
+.ticket-logo { color: #fff; font-size: 18px; }
+.ticket-confirmed {
+  background: rgba(74,222,128,0.15); border: 1px solid rgba(74,222,128,0.3);
+  color: #4ade80; padding: 4px 14px; border-radius: 20px; font-size: 13px;
+}
+.ticket-confirmed.not-confirmed {
+  background: rgba(250,204,21,0.1); border-color: rgba(250,204,21,0.3); color: #facc15;
+}
+
+.detail-grid { padding: 24px 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.detail-item { display: flex; flex-direction: column; gap: 4px; }
+.d-label { color: rgba(255,255,255,0.4); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+.d-value { color: #fff; font-size: 14px; }
+.mono { font-family: monospace; font-size: 11px; color: rgba(255,255,255,0.7); }
+
+.persons-section { padding: 20px 28px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.persons-section h4 { color: rgba(255,255,255,0.4); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 14px; }
+.persons-table { width: 100%; border-collapse: collapse; }
+.persons-table th { color: rgba(255,255,255,0.35); font-size: 11px; text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.persons-table td { color: rgba(255,255,255,0.75); font-size: 13px; padding: 8px; }
+
+.ticket-price {
+  padding: 20px 28px; display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.6);
+}
+.price { color: #e63946; font-size: 22px; font-weight: 700; }
+
+.ticket-actions { padding: 20px 28px; display: flex; gap: 12px; justify-content: flex-end; }
+.print-btn {
+  background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #fff;
+  border-radius: 8px; padding: 10px 20px; cursor: pointer; font-size: 14px; transition: all 0.2s;
+}
+.print-btn:hover { border-color: rgba(255,255,255,0.4); }
+.cancel-btn {
+  background: rgba(230,57,70,0.1); border: 1px solid rgba(230,57,70,0.3);
+  color: #e63946; border-radius: 8px; padding: 10px 20px; cursor: pointer; font-size: 14px; transition: all 0.2s;
+}
+.cancel-btn:hover:not(:disabled) { background: rgba(230,57,70,0.2); }
+.cancel-btn:disabled { opacity: 0.5; cursor: not-allowed; }

@@ -1,0 +1,108 @@
+<div class="success-page">
+  <div class="page-container">
+
+    <div class="steps">
+      <div class="step done">✓ Order</div>
+      <div class="step-divider"></div>
+      <div class="step done">✓ Summary</div>
+      <div class="step-divider"></div>
+      <div class="step done">✓ Payment</div>
+      <div class="step-divider"></div>
+      <div class="step active">✓ Done</div>
+    </div>
+
+    <div class="success-banner">
+      <div class="success-icon">✓</div>
+      <h2>გადახდა წარმატებით განხორციელდა!</h2>
+    </div>
+
+    <div class="ticket-card" *ngIf="ticket">
+      <div class="ticket-card__header">
+        <div class="ticket-logo">🚂 <strong>Step Railway</strong></div>
+        <div class="ticket-status">დადასტურებული</div>
+      </div>
+
+      <div class="ticket-id">
+        <span class="label">ბილეთის ნომერი:</span>
+        <span class="mono">{{ ticket.id }}</span>
+      </div>
+      <div class="ticket-date">
+        <span class="label">გაცემის თარიღი:</span>
+        <span>{{ today }}</span>
+      </div>
+
+      <div class="ticket-route" *ngIf="ticket.train">
+        <div class="route-col">
+          <div class="route-label">გამგზავრება</div>
+          <div class="route-city">{{ ticket.train.from }}</div>
+          <div class="route-time">{{ ticket.train.departure }}</div>
+        </div>
+        <div class="route-arrow">→</div>
+        <div class="route-col">
+          <div class="route-label">ჩასვლა</div>
+          <div class="route-city">{{ ticket.train.to }}</div>
+          <div class="route-time">{{ ticket.train.arrive }}</div>
+        </div>
+        <div class="route-col route-col--right">
+          <div class="route-label">გასვლის თარიღი</div>
+          <div class="route-time">{{ ticket.date }}</div>
+        </div>
+      </div>
+
+      <div class="ticket-divider">
+        <div class="notch left"></div>
+        <div class="dashed-line"></div>
+        <div class="notch right"></div>
+      </div>
+
+      <div class="info-section">
+        <h4>საკონტაქტო ინფორმაცია</h4>
+        <div class="info-grid">
+          <div class="info-item"><span class="label">იმეილი:</span> {{ ticket.email }}</div>
+          <div class="info-item"><span class="label">ტელ.:</span> {{ ticket.phone }}</div>
+        </div>
+      </div>
+
+      <div class="info-section" *ngIf="ticket.persons.length">
+        <h4>მგზავრები</h4>
+        <table class="persons-table">
+          <thead>
+            <tr><th>სახელი</th><th>გვარი</th><th>პირადი N</th><th>ადგილი</th></tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of ticket.persons">
+              <td>{{ p.name }}</td>
+              <td>{{ p.surname }}</td>
+              <td class="mono">{{ p.idNumber }}</td>
+              <td>{{ p.seat.number }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-section" *ngIf="cardInfo">
+        <h4>გადახდის ინფორმაცია</h4>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="label">ბარათი:</span>
+            {{ cardInfo.nameOnCard }} — ****{{ cardInfo.number.slice(-4) }}
+          </div>
+          <div class="info-item">
+            <span class="label">სულ გადახდილი:</span>
+            <strong class="price">{{ ticket.ticketPrice }}₾</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket-footer">
+        ინვოისი იქმნება კომპიუტერის მიერ და ვალიდურია ბეჭდის და ხელმოწერის გარეშე
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="action-btn action-btn--outline" (click)="print()">🖨 ბეჭდვა</button>
+      <a routerLink="/" class="action-btn action-btn--primary">← მთავარ გვერდზე</a>
+    </div>
+
+  </div>
+</div>

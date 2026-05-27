@@ -1,0 +1,134 @@
+<div class="booking-page">
+  <div class="page-container">
+
+    <div class="train-info-bar" *ngIf="train">
+      <button class="back-btn" (click)="goBack()">← უკან</button>
+      <div class="train-details">
+        <span class="badge">#{{ train.number }}</span>
+        <span class="route">{{ train.from }} → {{ train.to }} Express</span>
+        <div class="times">
+          <span>🕐 {{ train.departure }} ({{ train.from }})</span>
+          <span>🏁 {{ train.arrive }} ({{ train.to }})</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-layout">
+
+      <!-- Seat Panel -->
+      <div class="seat-panel">
+        <h3 class="panel-title">ადგილის არჩევა</h3>
+
+        <div class="vagon-tabs">
+          <button
+            *ngFor="let vagon of vagons; let i = index"
+            class="vagon-tab"
+            [class.active]="selectedVagonIndex === i"
+            (click)="selectedVagonIndex = i"
+          >
+            ვაგონი {{ i + 1 }}<small>{{ vagon.name }}</small>
+          </button>
+        </div>
+
+        <div class="seat-map" *ngIf="vagons.length > 0 && !loading">
+          <div class="seat-map__legend">
+            <span class="legend-item"><span class="seat-demo free"></span> თავისუფალი</span>
+            <span class="legend-item"><span class="seat-demo occupied"></span> დაკავებული</span>
+            <span class="legend-item"><span class="seat-demo selected"></span> არჩეული</span>
+          </div>
+          <div class="seats-grid">
+            <div
+              *ngFor="let seat of vagons[selectedVagonIndex].seats"
+              class="seat"
+              [class.occupied]="seat.isOccupied"
+              [class.selected]="isSeatSelected(seat)"
+              (click)="toggleSeat(seat, vagons[selectedVagonIndex])"
+            >
+              {{ seat.number }}
+            </div>
+          </div>
+          <p class="seat-price-note" *ngIf="vagons[selectedVagonIndex].seats.length">
+            ფასი: {{ vagons[selectedVagonIndex].seats[0].price }}₾ / ადგილი
+          </p>
+        </div>
+
+        <div *ngIf="loading" class="loading-mini">
+          <div class="mini-spinner"></div>
+          <span>ვაგონი იტვირთება...</span>
+        </div>
+      </div>
+
+      <!-- Form Panel -->
+      <div class="form-panel">
+        <h3 class="panel-title">მგზავრების მონაცემები</h3>
+        <p class="form-note">გთხოვთ მოამზადოთ თითოეული მგზავრის პირადი ნომერი</p>
+
+        <p *ngIf="showError" class="error-msg">⚠ ყველა ველი აუცილებლად უნდა შეივსოს</p>
+
+        <!-- Contact -->
+        <div class="form-section">
+          <h4 class="form-section-title">საკონტაქტო ინფორმაცია</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label>ელ. ფოსტა</label>
+              <input type="email" [(ngModel)]="email" placeholder="example@mail.com" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label>ტელ. ნომერი</label>
+              <input type="tel" [(ngModel)]="phone" placeholder="+995 5XX XXX XXX" class="form-input" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Selected Seats -->
+        <div class="selected-seats-summary" *ngIf="selectedSeats.length > 0">
+          <h4 class="form-section-title">არჩეული ადგილები ({{ selectedSeats.length }})</h4>
+          <div class="seat-chip" *ngFor="let s of selectedSeats">
+            ვაგ. {{ getVagonNumber(s.vagon) }} | ადგ. {{ s.seat.number }} — {{ s.seat.price }}₾
+            <button class="remove-seat" (click)="removeSeat(s)">✕</button>
+          </div>
+        </div>
+
+        <!-- Passengers -->
+        <div class="form-section" *ngFor="let p of passengers; let i = index">
+          <h4 class="form-section-title">
+            მგზავრი {{ i + 1 }} — ადგ. {{ selectedSeats[i].seat.number }}
+          </h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label>სახელი</label>
+              <input type="text" [(ngModel)]="p.name" placeholder="სახელი" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label>გვარი</label>
+              <input type="text" [(ngModel)]="p.surname" placeholder="გვარი" class="form-input" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>პირადი ნომერი</label>
+            <input type="text" [(ngModel)]="p.idNumber" placeholder="XXXXXXXXXXX" class="form-input" maxlength="11" />
+          </div>
+        </div>
+
+        <!-- Invoice -->
+        <div class="invoice" *ngIf="selectedSeats.length > 0">
+          <h4 class="form-section-title">ინვოისი</h4>
+          <div class="invoice-row" *ngFor="let s of selectedSeats">
+            <span>ადგ. {{ s.seat.number }}</span>
+            <span>{{ s.seat.price }}₾</span>
+          </div>
+          <div class="invoice-total">
+            <span>სულ:</span>
+            <span>{{ totalPrice }}₾</span>
+          </div>
+        </div>
+
+        <button class="submit-btn" (click)="proceed()" [disabled]="selectedSeats.length === 0 || submitting">
+          <span *ngIf="!submitting">ბილეთის რეგისტრაცია</span>
+          <span *ngIf="submitting" class="spinner"></span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

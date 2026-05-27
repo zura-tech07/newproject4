@@ -1,0 +1,98 @@
+<div class="check-page">
+  <div class="page-container">
+    <h2 class="page-title">ბილეთის შემოწმება / დაბრუნება</h2>
+
+    <div class="check-card">
+      <div class="search-row">
+        <input
+          type="text"
+          [(ngModel)]="ticketId"
+          placeholder="შეიყვანეთ ბილეთის ნომერი (UUID)"
+          class="id-input"
+          (keyup.enter)="check()"
+        />
+        <button class="check-btn" (click)="check()" [disabled]="!ticketId || loading">
+          <span *ngIf="!loading">შემოწმება</span>
+          <span *ngIf="loading" class="spinner"></span>
+        </button>
+      </div>
+
+      <div *ngIf="notFound" class="state-msg state-msg--error">
+        <span>❌</span>
+        <p>ასეთი ბილეთი არ მოიძებნა. შეამოწმეთ ბილეთის ნომერი.</p>
+      </div>
+
+      <div *ngIf="cancelled" class="state-msg state-msg--success">
+        <span>✅</span>
+        <p>ბილეთი წარმატებით გაუქმდა.</p>
+      </div>
+    </div>
+
+    <div class="ticket-result" *ngIf="ticket && !cancelled">
+      <div class="ticket-header">
+        <span class="ticket-logo">🚂 Step Railway</span>
+        <span class="ticket-confirmed" [class.not-confirmed]="!ticket.confirmed">
+          {{ ticket.confirmed ? '✓ დადასტურებული' : '⏳ დაუდასტურებელი' }}
+        </span>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="d-label">ბილეთის N</span>
+          <span class="mono">{{ ticket.id }}</span>
+        </div>
+        <div class="detail-item" *ngIf="ticket.train">
+          <span class="d-label">მარშრუტი</span>
+          <span class="d-value">{{ ticket.train.from }} → {{ ticket.train.to }}</span>
+        </div>
+        <div class="detail-item" *ngIf="ticket.train">
+          <span class="d-label">გამგზავრება</span>
+          <span class="d-value">{{ ticket.train.departure }}</span>
+        </div>
+        <div class="detail-item" *ngIf="ticket.train">
+          <span class="d-label">ჩასვლა</span>
+          <span class="d-value">{{ ticket.train.arrive }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="d-label">თარიღი</span>
+          <span class="d-value">{{ ticket.date }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="d-label">ელ. ფოსტა</span>
+          <span class="d-value">{{ ticket.email }}</span>
+        </div>
+      </div>
+
+      <div class="persons-section" *ngIf="ticket.persons.length">
+        <h4>მგზავრები</h4>
+        <table class="persons-table">
+          <thead>
+            <tr><th>სახელი</th><th>გვარი</th><th>პირადი N</th><th>ადგილი</th></tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of ticket.persons">
+              <td>{{ p.name }}</td>
+              <td>{{ p.surname }}</td>
+              <td class="mono">{{ p.idNumber }}</td>
+              <td>{{ p.seat.number }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ticket-price">
+        <span>სულ გადახდილი:</span>
+        <span class="price">{{ ticket.ticketPrice }}₾</span>
+      </div>
+
+      <div class="ticket-actions">
+        <button class="print-btn" (click)="print()">🖨 ბეჭდვა</button>
+        <button class="cancel-btn" (click)="confirmCancel()" [disabled]="cancelling">
+          <span *ngIf="!cancelling">ბილეთის გაუქმება</span>
+          <span *ngIf="cancelling" class="spinner"></span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>

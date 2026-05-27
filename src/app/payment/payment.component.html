@@ -1,0 +1,107 @@
+<div class="payment-page">
+  <div class="page-container">
+
+    <div class="steps">
+      <div class="step done">✓ Order</div>
+      <div class="step-divider"></div>
+      <div class="step done">✓ Summary</div>
+      <div class="step-divider"></div>
+      <div class="step active">Payment</div>
+      <div class="step-divider"></div>
+      <div class="step">Done</div>
+    </div>
+
+    <div class="payment-layout">
+
+      <div class="card-panel">
+        <h2 class="panel-title">გადახდის ინფორმაცია</h2>
+
+        <div class="card-preview" [class.flipped]="showBack">
+          <div class="card-front">
+            <div class="card-brand">💳 VISA</div>
+            <div class="card-number-display">{{ cardNumberDisplay }}</div>
+            <div class="card-info-row">
+              <div>
+                <div class="card-label">მფლობელი</div>
+                <div class="card-value">{{ cardInfo.nameOnCard || 'ᲡᲐᲮᲔᲚᲘ ᲒᲕᲐᲠᲘ' }}</div>
+              </div>
+              <div>
+                <div class="card-label">ვადა</div>
+                <div class="card-value">{{ cardInfo.expiry || 'MM/YY' }}</div>
+              </div>
+            </div>
+          </div>
+          <div class="card-back">
+            <div class="card-strip"></div>
+            <div class="cvv-row">
+              <div class="cvv-label">CVV</div>
+              <div class="cvv-value">{{ cardInfo.cvv ? '***' : '' }}</div>
+            </div>
+          </div>
+        </div>
+
+        <p *ngIf="showError" class="error-msg">⚠ ყველა ველი აუცილებლად უნდა შეივსოს!</p>
+
+        <div class="form-group">
+          <label>ბარათის ნომერი</label>
+          <input type="text" [ngModel]="cardInfo.number" (input)="formatCardNumber($event)" placeholder="0000 0000 0000 0000" class="form-input" maxlength="19" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>მოქმედების ვადა</label>
+            <input type="text" [ngModel]="cardInfo.expiry" (input)="formatExpiry($event)" placeholder="MM/YY" class="form-input" maxlength="5" />
+          </div>
+          <div class="form-group">
+            <label>CVC / CVV</label>
+            <input type="text" [(ngModel)]="cardInfo.cvv" placeholder="•••" class="form-input" maxlength="3" (focus)="showBack = true" (blur)="showBack = false" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>ბარათის მფლობელი</label>
+          <input type="text" [(ngModel)]="cardInfo.nameOnCard" placeholder="GIORGI BERIDZE" class="form-input" style="text-transform: uppercase;" />
+        </div>
+
+        <button class="pay-btn" (click)="pay()" [disabled]="processing">
+          <span *ngIf="!processing">გადახდა — {{ totalPrice }}₾</span>
+          <span *ngIf="processing" class="spinner"></span>
+        </button>
+        <div class="secure-note">🔒 100% უსაფრთხო გადახდა</div>
+      </div>
+
+      <div class="summary-panel">
+        <h3 class="panel-title">შეკვეთის შეჯამება</h3>
+        <div class="ticket-summary" *ngIf="ticket">
+          <div class="summary-row">
+            <span>ბილეთის N:</span>
+            <span class="mono">{{ ticket.id.slice(0,8) }}...</span>
+          </div>
+          <div class="summary-row" *ngIf="ticket.train">
+            <span>მარშრუტი:</span>
+            <span>{{ ticket.train.from }} → {{ ticket.train.to }}</span>
+          </div>
+          <div class="summary-row" *ngIf="ticket.train">
+            <span>გამგზ.:</span>
+            <span>{{ ticket.train.departure }}</span>
+          </div>
+          <div class="summary-row" *ngIf="ticket.train">
+            <span>ჩასვლა:</span>
+            <span>{{ ticket.train.arrive }}</span>
+          </div>
+          <div class="summary-divider"></div>
+          <div *ngFor="let person of ticket.persons">
+            <div class="summary-row small">
+              <span>{{ person.name }} {{ person.surname }}</span>
+              <span>{{ person.seat.price }}₾</span>
+            </div>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-total">
+            <span>სულ გადასახდელი:</span>
+            <span class="total-amount">{{ totalPrice }}₾</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

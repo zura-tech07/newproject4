@@ -1,0 +1,54 @@
+<div class="trains-page">
+  <div class="page-container">
+
+    <div class="search-summary" *ngIf="searchParams">
+      <button class="back-btn" (click)="goBack()">← უკან</button>
+      <div class="route-info">
+        <span class="city">{{ searchParams.from }}</span>
+        <span class="arrow">→</span>
+        <span class="city">{{ searchParams.to }}</span>
+        <span class="date-badge">{{ searchParams.date }}</span>
+      </div>
+    </div>
+
+    <h2 class="section-title">მატარებლების ჩამონათვალი</h2>
+
+    <div *ngIf="loading" class="loading-state">
+      <div class="loading-spinner"></div>
+      <p>მიმდინარეობს ძიება...</p>
+    </div>
+
+    <div *ngIf="!loading && trains.length === 0" class="empty-state">
+      <div class="empty-icon">🚂</div>
+      <h3>ვერცერთი მატარებელი ვერ მოიძებნა</h3>
+      <p>სცადეთ სხვა თარიღი ან მარშრუტი</p>
+      <button class="back-btn-lg" (click)="goBack()">უკან დაბრუნება</button>
+    </div>
+
+    <div *ngIf="!loading && trains.length > 0" class="trains-list">
+      <div *ngFor="let train of trains" class="train-card" (click)="selectTrain(train)">
+        <div class="train-card__header">
+          <span class="train-number">მატარებელი #{{ train.number }}</span>
+          <span class="train-name">{{ train.from }}-{{ train.to }} Express</span>
+        </div>
+        <div class="train-card__body">
+          <div class="time-block">
+            <span class="time">{{ train.departure }}</span>
+            <span class="city-label">{{ train.from }}</span>
+          </div>
+          <div class="duration-line">
+            <div class="line"></div>
+            <span>🚂</span>
+            <div class="line"></div>
+          </div>
+          <div class="time-block time-block--right">
+            <span class="time">{{ train.arrive }}</span>
+            <span class="city-label">{{ train.to }}</span>
+          </div>
+          <button class="book-btn">დაჯავშნა</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
